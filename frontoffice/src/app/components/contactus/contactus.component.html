@@ -1,0 +1,95 @@
+<app-breadcrumb title="Contactez-nous"></app-breadcrumb>
+
+<div class="main-content iq-contact2">
+    <div class="iq-map">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d9448.220344128698!2d-4.019488420503924!3d5.342325643251186!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xfc1eb08a9fb6ea3%3A0xf82877f18cda3718!2sFRATERNITE%20MATIN!5e0!3m2!1sfr!2sci!4v1658146647371!5m2!1sfr!2sci"
+            style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <section class="iq-our-touch overview-block-pb">
+        <div class="container">
+            <div class="iq-get-in iq-pall-40 white-bg">
+                <div class="row justify-content-md-center">
+                  <div class="col-md-8">
+                    <div class="alert alert-success" role="alert" *ngIf="alert === true">
+                      Message Envoyer avec succes
+                    </div>
+                  </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 col-sm-12 iq-mtb-15">
+                        <h4 class="heading-left iq-tw-6 iq-pb-20 iq-mb-20">
+                            Nous ecrire
+                        </h4>
+                        <form [formGroup]="formGroup" (ngSubmit)="onSave()">
+                            <div class="contact-form">
+                                <div class="section-field iq-mt-10">
+                                    <input class="require" id="name" type="text" placeholder="Nom & Prenoms*"
+                                        name="name" class="form-control" formControlName="name">
+                                </div>
+                                <div class="section-field iq-mt-10">
+                                    <input class="require" id="email" type="email" placeholder="Email*" name="email" class="form-control" formControlName="email">
+                                </div>
+                                <div class="section-field iq-mt-10">
+                                    <input class="require" id="phone" type="text" placeholder="Nemero de telephone*"
+                                        name="phone" class="form-control" formControlName="phone">
+                                </div>
+                                <div class="section-field textarea iq-mt-10">
+                                    <textarea id="message" class="input-message require" placeholder="Message*" rows="5"
+                                        name="message" class="form-control" formControlName="message"></textarea>
+                                </div>
+                                <button id="submit" name="submit" type="submit" class="button pull-right iq-mt-20" [disabled]="disabled">
+                                    Envoyer
+                                    <mat-spinner diameter="20" class="custom-spinner ml-2"
+                                        [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                                    </mat-spinner>
+                                </button>
+                                <p role="alert"></p>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-6 col-md-12 col-sm-12 iq-mtb-15">
+                        <div class="contact-info iq-pall-60 iq-pt-0">
+                            <h4 class="heading-left iq-tw-6 iq-mb-20 iq-pb-20">
+                                Nos Contacts
+                            </h4>
+                            <div class="iq-contact-box media">
+                                <div class="iq-icon left">
+                                    <i aria-hidden="true" class="ion-ios-location-outline"></i>
+                                </div>
+                                <div class="contact-box right media-body">
+                                    <h2 class="iq-tw-5">Adresse</h2>
+                                    <p>01 BP 1807 Abidjan 01 - Adjamé Bd. Général de Gaulle, Indénié derrière les Sapeurs Pompiers</p>
+                                </div>
+                            </div>
+                            <div class=".iq-contact-box right media iq-mt-40">
+                                <div class="iq-icon left">
+                                    <i aria-hidden="true" class="ion-ios-telephone-outline"></i>
+                                </div>
+                                <div class="contact-box right media-body">
+                                    <h2 class="iq-tw-5">Numero de téléphone</h2>
+                                    <!-- <span class="lead iq-tw-5">+225 27 20 30 60 00 / +225 27 20 30 60 01</span> -->
+                                    <div class="iq-mb-0">+225 27 20 30 60 00 / +225 27 20 30 60 01</div>
+                                </div>
+                            </div>
+                            <div class=".iq-contact-box right media iq-mt-40">
+                                <div class="iq-icon left">
+                                    <i aria-hidden="true" class="ion-ios-email-outline"></i>
+                                </div>
+                                <div class="contact-box right media-body">
+                                    <h2 class="iq-tw-5">E-Mail</h2>
+                                    <!-- <span class="lead iq-tw-5">assistance@fratmat.info</span> -->
+                                    <div class="iq-mb-0">assistance@fratmat.info</div>
+                                </div>
+                            </div>
+                            <ul class="info-share list-inline">
+                                <li class="list-inline-item"><a href="https://twitter.com/fratmat" target="_blank"><i class="fa fa-twitter"></i></a></li>
+                                <li class="list-inline-item"><a href="https://www.facebook.com/fratmat" target="_blank"><i class="fa fa-facebook"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,31 @@
+<h2 mat-dialog-title *ngIf="data.mode === 1">
+  Message
+</h2>
+
+<form [formGroup]="formGroup" (ngSubmit)="onStore()">
+  <mat-dialog-content class="iq-contact2">
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="section-field iq-mt-10">
+          <label for="subject"> Sujet </label>
+          <input class="require" id="subject" type="text" value="" name="subject" formControlName="subject">
+        </div>
+      </div>
+      <div class="col-sm-12">
+        <div class="section-field iq-mt-10">
+          <label for="description"> Description </label>
+          <textarea class="require" id="description" type="text" value="" rows="5" formControlName="description"
+            name="description"></textarea>
+        </div>
+      </div>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions class="float-right">
+    <button mat-dialog-close class="btn btn-danger btn-sm me-5" [disabled]="disabled">
+      Fermer
+    </button>
+    <button type="submit" class="btn btn-success btn-sm ml-3" [disabled]="disabled">
+      Enregistrer
+    </button>
+  </mat-dialog-actions>
+</form>

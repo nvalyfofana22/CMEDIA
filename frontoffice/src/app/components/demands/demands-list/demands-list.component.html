@@ -1,0 +1,115 @@
+<app-breadcrumb title="Liste des demandes"></app-breadcrumb>
+
+<div class="overview-block-ptb">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 col-sm-12 iq-font-black table-responsive tab-demande">
+                <table class="table table-bordered table-row-gray-300 gy-7 table-striped" mat-table
+                    [dataSource]="dataSource">
+                    <ng-container matColumnDef="identifiant">
+                        <th class="" *matHeaderCellDef>
+                            N° Demande
+                        </th>
+                        <td class="text-danger font-weight-bold" mat-cell *matCellDef="let item">
+                            {{ item.identifiant }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="createdAt">
+                        <th class="" *matHeaderCellDef>
+                            Date de la demande
+                        </th>
+                        <td class="" mat-cell *matCellDef="let item">
+                            {{ item.createdAt | date:'dd/MM/yy H:m' }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="period">
+                        <th class="" *matHeaderCellDef>
+                            Période
+                        </th>
+                        <td class="" mat-cell *matCellDef="let item">
+                            {{ item.startAt | date:'dd/MM/yy H:m' }} - {{ item.endAt | date:'dd/MM/yy H:m' }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="place">
+                        <th class="" *matHeaderCellDef>
+                            Lieu
+                        </th>
+                        <td class="" mat-cell *matCellDef="let item">
+                            {{ item.place }}
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="organisation">
+                        <th class="" *matHeaderCellDef>
+                            Organisation
+                        </th>
+                        <td class="" mat-cell *matCellDef="let item">
+                            <div *ngIf="item.organisationId !== null">
+                                {{ item.organisation.name }}
+                            </div>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="state">
+                        <th class="" *matHeaderCellDef>
+                            Etape
+                        </th>
+                        <td class="text-primary font-weight-bold" mat-cell *matCellDef="let item">
+                            <span *ngIf="item.task === 'CLOTURE' && item.clotureAt !== null">
+                              ACCEPTE
+                            </span>
+                            <span
+                                *ngIf="
+                                item.task === 'ENREGISTREMENT DE LA DEMANDE' ||
+                                (item.task === 'ANALYSE DE CONFORMITE' && item.status === true) ||
+                                item.task === 'VALIDATION' ||
+                                item.task === 'FACTURATION' ||
+                                item.task === 'PLANIFICATION DE JOURNALISTE' ||
+                                item.task === 'PLANIFICATION DE PHOTOGRAPHE' ||
+                                (item.task === 'RAPPORT DE COUVERTURE' && item.status === true)
+
+                                || (item.task === 'CLOTURE' && item.clotureAt === null)">
+                                ACCEPTE
+                            </span>
+                            <span
+                                *ngIf="(item.task === 'ANALYSE DE CONFORMITE' && item.status === false) || (item.task === 'RAPPORT DE COUVERTURE' && item.status === false) ">
+                                REJETE
+                            </span>
+                        </td>
+                    </ng-container>
+                    <ng-container matColumnDef="action">
+                        <th class="" *matHeaderCellDef>
+                            Actions
+                        </th>
+                        <td class="text-right" mat-cell *matCellDef="let item">
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="tooltip" title="Afficher demande"
+                                (click)="onShow(item.id)">
+                                <i class="fa fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-warning ml-2" data-bs-toggle="tooltip"
+                                title="Modifier demande" (click)="onEdit(item.id)"
+                                *ngIf="item.task === 'ANALYSE DE CONFORMITE' && item.status">
+                                <i class="fa fa-pencil"></i>
+                            </button>
+                            <button class="btn btn-sm btn-danger ml-2" data-bs-toggle="tooltip"
+                                title="Supprimer demande" (click)="onDelete(item.id)"
+                                *ngIf="item.task === 'ANALYSE DE CONFORMITE' && item.status">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                            <button class="btn btn-sm btn-dark ml-2" data-bs-toggle="tooltip"
+                                title="Demande d'annulation" (click)="onCancel(item.id)"
+                                *ngIf="item.task !== 'ANALYSE DE CONFORMITE' && item.status">
+                                <i class="fa fa-window-close"></i>
+                            </button>
+                        </td>
+                    </ng-container>
+                    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+                </table>
+            </div>
+            <div class="col-lg-12 col-sm-12">
+                <mat-paginator [length]="length" [pageSize]="pageSize" [pageSizeOptions]="pageSizeOptions"
+                    (page)="refreshDataSource($event)" showFirstLastButtons aria-label="Select page">
+                </mat-paginator>
+            </div>
+        </div>
+    </div>
+</div>

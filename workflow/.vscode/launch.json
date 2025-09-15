@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-Application<couvmediat>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "ci.fratmat.workflow.Application",
+            "projectName": "couvmediat",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}

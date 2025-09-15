@@ -1,0 +1,99 @@
+<app-breadcrumb title="Modification du mot de passe"></app-breadcrumb>
+
+<div class="main-content demand iq-contact2">
+    <section class="iq-our-touch overview-block-pb">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-6">
+                    <div class="iq-get-in iq-pall-40 white-bg">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h2 class="heading-left iq-tw-6 iq-pb-20 iq-mb-20">
+                                    Modification mot de passe
+                                </h2>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="alert alert-success" role="alert" *ngIf="alert === true">
+                                    Mot de passe modifier avec succes
+                                </div>
+                                <div class="alert alert-danger" role="alert" *ngIf="alert === false">
+                                    {{ error }}
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <form [formGroup]="formGroup" (ngSubmit)="onUpdate()">
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="oldPassword">
+                                            Ancien mot de passe
+                                        </label>
+                                        <input type="password" class="form-control" id="oldPassword" name="oldPassword"
+                                            placeholder="Ancien mot de passe" formControlName="oldPassword">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre ancien mot de passe est obligatoire',
+                                            control: formGroup.controls['oldPassword']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="password">Nouveau mot de passe</label>
+                                        <input type="password" class="form-control" id="password" name="password"
+                                            placeholder="Nouveau mot de passe" formControlName="password">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre nouveau mot de passe est obligatoire',
+                                            control: formGroup.controls['password']
+                                        }"></ng-container>
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'minlength',
+                                            message: 'Votre mot de passe doit avoir 8 caracteres minimun',
+                                            control: formGroup.controls['password']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="password_confirmation">
+                                            Confirmer nouveau mot de passe
+                                        </label>
+                                        <input type="password" class="form-control" id="password_confirmation"
+                                            name="password_confirmation" placeholder="Confirmer nouveau mot de passe"
+                                            formControlName="password_confirmation">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre mot de passe est obligatoire',
+                                            control: formGroup.controls['password_confirmation']
+                                        }"></ng-container>
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'passwordMatch',
+                                            message: 'Vos mot de passe de conresponde pas',
+                                            control: formGroup.controls['password_confirmation']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <button name="submit" type="submit"
+                                            class="button pull-right iq-mt-20 d-flex justify-content-center align-items-center"
+                                            [disabled]="disabled">
+                                            Envoyer
+                                            <mat-spinner diameter="20" class="custom-spinner ml-2"
+                                                [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                                            </mat-spinner>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+    <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+        <div class="fv-plugins-message-container">
+            <span role="alert" class="text-danger">
+                {{ message }}
+            </span>
+        </div>
+    </ng-container>
+</ng-template>

@@ -1,0 +1,103 @@
+<app-breadcrumb title="Profil utilisateur"></app-breadcrumb>
+
+<div class="main-content demand iq-contact2">
+    <section class="iq-our-touch overview-block-pb">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-3"></div>
+                <div class="col-sm-6">
+                    <div class="iq-get-in iq-pall-40 white-bg">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <h2 class="heading-left iq-tw-6 iq-pb-20 iq-mb-20">
+                                    Information du compte
+                                </h2>
+                            </div>
+                            <div class="col-sm-12">
+                                <div class="alert alert-success" role="alert" *ngIf="alert === true">
+                                    Information modifier avec succes
+                                </div>
+                                <div class="alert alert-danger" role="alert" *ngIf="alert === false">
+                                    Modification inpossible
+                                    <ul *ngIf="errors.length > 0">
+                                        <li *ngFor="let error of errors">
+                                            - {{ error }}
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-sm-12">
+                                <form [formGroup]="formGroup" (ngSubmit)="onUpdate()">
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="name">
+                                            Nom
+                                        </label>
+                                        <input type="text" class="form-control" id="name" name="name" placeholder="Nom"
+                                            formControlName="name">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre nom est obligatoire',
+                                            control: formGroup.controls['name']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="login">
+                                            Username / Login
+                                        </label>
+                                        <input type="text" class="form-control" id="login" name="login"
+                                            placeholder="Username / Login" formControlName="login">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre username est obligatoire',
+                                            control: formGroup.controls['login']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="email">
+                                            Email
+                                        </label>
+                                        <input type="email" class="form-control" id="email" name="email"
+                                            placeholder="Email" formControlName="email">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Votre email est obligatoire',
+                                            control: formGroup.controls['email']
+                                        }"></ng-container>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="address">
+                                            Adresse
+                                        </label>
+                                        <input type="text" class="form-control" id="address" name="address"
+                                            placeholder="Adresse" formControlName="address">
+                                    </div>
+                                    <div class="form-group">
+                                        <button name="submit" type="submit"
+                                            class="button pull-right iq-mt-20 d-flex justify-content-center align-items-center"
+                                            [disabled]="disabled">
+                                            Envoyer
+                                            <mat-spinner diameter="20" class="custom-spinner ml-2"
+                                                [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                                            </mat-spinner>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-3"></div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+    <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+        <div class="fv-plugins-message-container">
+            <span role="alert" class="text-danger">
+                {{ message }}
+            </span>
+        </div>
+    </ng-container>
+</ng-template>

@@ -1,0 +1,132 @@
+.step{
+    width: 50px;
+    height: 50px;
+}
+
+.demand.iq-contact2 .iq-get-in{
+    margin-top: 80px;
+}
+
+.menu-sidebar .btn-secondary{
+    border: 0px ;
+    background-color: transparent;
+}
+
+.menu-sidebar .btn-secondary:not(:disabled):not(.disabled):active, .menu-sidebar .btn-secondary:focus{
+    color: #fff;
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.menu-sidebar li.dropdown-item{
+    line-height: 30px !important;
+}
+
+.gren-background-custom{
+    background-color: #009B3E !important;
+    border-color: #009B3E !important;
+}
+
+.gren-color-custom{
+    color: #009B3E !important;
+}
+
+.orange-background-custom{
+    background-color: #F49600 !important;
+    border-color: #F49600 !important;
+}
+
+.orange-color-custom{
+    color: #F49600 !important;
+}
+
+.button:disabled {
+    opacity: .65;
+    cursor: progress;
+}
+
+.mat-progress-spinner circle, .mat-spinner circle{
+    stroke: #F49600 !important;
+}
+/*
+.custom-select.is-invalid, .form-control.is-invalid, .was-validated .custom-select:invalid, .was-validated .form-control:invalid {
+    border: 1px solid #dc3545 !important;
+}
+
+.custom-select.is-valid, .form-control.is-valid, .was-validated .custom-select:valid, .was-validated .form-control:valid {
+    border: 1px solid #28a745 !important;
+}
+*/
+
+input.ng-touched.ng-invalid{
+    border: 1px solid #dc3545 !important;
+}
+
+input.ng-touched.ng-valid{
+    border: 1px solid #28a745 !important;
+}
+
+textarea.ng-touched.ng-invalid{
+    border: 1px solid #dc3545 !important;
+}
+
+textarea.ng-touched.ng-valid{
+    border: 1px solid #28a745 !important;
+}
+
+select.ng-touched.ng-invalid{
+    border: 1px solid #dc3545 !important;
+}
+
+select.ng-touched.ng-valid{
+    border: 1px solid #28a745 !important;
+}
+
+.form-demand .form-check-input{
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    width: 50px !important;
+    height: 15px !important;
+}
+
+.tab-demande .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #f5f8fabf;
+}
+
+.tab-demande .table-bordered {
+    border-radius: 0.475rem;
+}
+
+.tab-demande .table thead th{
+    font-weight: 500;
+    padding-top: 1.75rem;
+    padding-bottom: 1.75rem;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.tab-demande td.mat-cell:first-of-type{
+    padding-left: 0.75rem;
+}
+
+.tab-demande td.mat-cell{
+    padding-left: 0.75rem;
+    padding-top: 1.0rem;
+    padding-bottom: 1.0rem;
+}
+
+.dropdown-item:active {
+    text-decoration: none;
+    background-color: #28a745;
+}
+
+.dropdown-item:active a {
+    color: #fff;
+}
+
+.dropdown-item a {
+    display: block;
+}
+
+.link-href{
+    cursor: pointer;
+}

@@ -1,0 +1,89 @@
+<header class="dark-transparent re-none">
+    <!-- menu start -->
+    <nav id="menu-1" class="mega-menu menuFullWidth">
+        <!-- menu list items container -->
+        <section class="menu-list-items">
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <!-- menu logo -->
+                        <ul class="menu-logo">
+                            <li>
+                                <a href="{{ urlAccueil }}">
+                                    <img id="logo_img" src="assets/images/logo.png" alt="CouvMediat">
+                                </a>
+                            </li>
+                        </ul>
+                        <ul class="menu-sidebar pull-right">
+                            <li routerLinkActive="active" *ngIf="currentUser === null">
+                                <a routerLink="register">
+                                    INSCRIPTION
+                                </a>
+                            </li>
+                            <li class="dropdown" *ngIf="currentUser !== null">
+                                <button class="btn btn-secondary dropdown-toggle" type="button" id="currentUser"
+                                    data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                    <i class="fa fa-user"></i> {{ currentUser.name }}
+                                </button>
+                                <ul class="dropdown-menu" aria-labelledby="currentUser">
+                                    <li class="dropdown-item">
+                                        <a class="btn" routerLink="profil"> Profile </a>
+                                    </li>
+                                    <li class="dropdown-item">
+                                        <a class="btn" routerLink="securite"> Modification du mot de passe </a>
+                                    </li>
+                                    <li class="dropdown-item">
+                                        <a class="btn" routerLink="listdemands"> Liste des demandes </a>
+                                    </li>
+                                    <li class="dropdown-item">
+                                        <a class="btn" (click)="onLogOut()"> Deconnexion </a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="iq-share">
+                                <div class="slideouticons">
+                                    <input type="checkbox" id="togglebox">
+                                    <label for="togglebox" class="mainlabel">
+                                        <i class="fa fa-share-alt"></i>
+                                    </label>
+                                    <div class="iconswrapper">
+                                        <ul>
+                                            <li>
+                                                <a href="#">
+                                                    <i class="fa fa-facebook" title="Facebook"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                        <!-- menu links -->
+                        <ul class="menu-links">
+                            <li routerLinkActive="active">
+                                <a href="{{ urlAccueil }}">
+                                    Accueil
+                                </a>
+                            </li>
+                            <li routerLinkActive="active">
+                                <a routerLink="newdemand">
+                                    Faire une demande
+                                </a>
+                            </li>
+                            <li routerLinkActive="active">
+                                <a routerLink="contactus">
+                                    Contactez nous
+                                </a>
+                            </li>
+                            <!-- <li routerLinkActive="active">
+                                <a routerLink="aboutus">
+                                    A propos
+                                </a>
+                            </li> -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </nav>
+</header>

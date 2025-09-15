@@ -1,0 +1,168 @@
+<app-breadcrumb title="Inscription"></app-breadcrumb>
+
+<div class="main-content">
+    <section class="iq-log-regi">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12 col-md-12">
+                    <div class="heading-title text-center">
+                        <h2 class="title iq-tw-6 iq-font-black">
+                            Inscription
+                        </h2>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-md-center">
+                <div class="col-md-8">
+                    <div class="alert alert-success" role="alert" *ngIf="alert === true">
+                        Inscription éffectuée avec succès
+                    </div>
+                    <div class="alert alert-danger" role="alert" *ngIf="alert === false">
+                        Inscription Impossible, renseigner bien les champs
+                        <ul *ngIf="errors.length > 0">
+                            <li *ngFor="let error of errors">
+                                - {{ error }}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row justify-content-md-center">
+                <div class="col-md-10">
+                    <div class="iq-login iq-brd iq-pt-40 iq-pb-30 iq-plr-30">
+                        <form [formGroup]="formGroup" (ngSubmit)="onStore()">
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="name">Nom & Prénoms</label>
+                                        <input type="text" class="form-control" id="name" placeholder="Nom & Prénoms"
+                                            formControlName="name">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Nom & Prénoms obligatoire',
+                                            control: formGroup.controls['name']
+                                        }"></ng-container>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label class="iq-font-black" for="username">Nom d'utilisateur</label>
+                                        <input type="text" class="form-control" id="username"
+                                            placeholder="Nom d'utilisateur" formControlName="login">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Nom d\'utilisateur obligatoire',
+                                            control: formGroup.controls['login']
+                                        }"></ng-container>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group iq-mt-20">
+                                        <label class="iq-font-black" for="email">Email</label>
+                                        <input type="email" class="form-control" id="email" placeholder="Email"
+                                            formControlName="email">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Email obligatoire',
+                                            control: formGroup.controls['email']
+                                        }"></ng-container>
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'email',
+                                            message: 'Email non conforme',
+                                            control: formGroup.controls['email']
+                                        }"></ng-container>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group iq-mt-20">
+                                        <label class="iq-font-black" for="address">Adresse</label>
+                                        <input type="text" class="form-control" id="address" placeholder="Adresse"
+                                            formControlName="address">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group iq-mt-20">
+                                        <label class="iq-font-black" for="phone">Numéro de téléphone</label>
+                                        <input type="text" class="form-control" id="phone"
+                                            placeholder="Numero de téléphone" formControlName="phone">
+                                    </div>
+                                </div>
+                                <div class="col-sm-6"></div>
+                                <div class="col-sm-6">
+                                    <div class="form-group iq-mt-20">
+                                        <label class="iq-font-black" for="password">Mot de passe</label>
+                                        <input type="password" class="form-control" id="password"
+                                            placeholder="Mot de passe" formControlName="password">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Mot de passe obligatoire',
+                                            control: formGroup.controls['password']
+                                        }"></ng-container>
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'minlength',
+                                            message: 'Votre mot de passe doit avoir 8 caracteres minimun',
+                                            control: formGroup.controls['password']
+                                        }"></ng-container>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-group iq-mt-20">
+                                        <label class="iq-font-black" for="password_confirmation">
+                                            Confirmer mot de passe
+                                        </label>
+                                        <input type="password" class="form-control" id="password_confirmation"
+                                            placeholder="Confirmer votre mot de passe"
+                                            formControlName="password_confirmation">
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'required',
+                                            message: 'Mot de passe obligatoire',
+                                            control: formGroup.controls['password_confirmation']
+                                        }"></ng-container>
+                                        <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+                                            validation: 'passwordMatch',
+                                            message: 'Vos mot de passe de conresponde pas',
+                                            control: formGroup.controls['password_confirmation']
+                                        }"></ng-container>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <button type="submit"
+                                        class="button iq-mt-40 d-flex justify-content-center align-items-center"
+                                        [disabled]="disabled">
+                                        Envoyer
+                                        <mat-spinner diameter="20" class="custom-spinner ml-2"
+                                            [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                                        </mat-spinner>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                        <div class="row iq-mtb-30">
+                            <div class="col-sm-6">
+                                <ul class="iq-media iq-mtb-10"></ul>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="text-right iq-mtb-10">
+                                    <div class="iq-font-black iq-tw-6">
+                                        Vous avez déjà un compte ?
+                                    </div>
+                                    <a href="{{ urlAccueil }}" class="iq-font-green iq-tw-6 link"> Connexion </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+    <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+        <div class="fv-plugins-message-container">
+            <span role="alert" class="text-danger">
+                {{ message }}
+            </span>
+        </div>
+    </ng-container>
+</ng-template>

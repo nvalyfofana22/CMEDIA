@@ -1,0 +1,13 @@
+<div mat-dialog-content>
+    <p>
+        Voulez vous supprimer la demande N. <span class="font-weight-bold text-danger"> {{ element }} </span>
+    </p>
+</div>
+<div mat-dialog-actions align="end">
+    <button class="btn btn-sm btn-primary" (click)="onClose()">
+        Non
+    </button>
+    <button class="btn btn-sm btn-danger ml-2" [mat-dialog-close]="true" cdkFocusInitial>
+        Oui
+    </button>
+</div>

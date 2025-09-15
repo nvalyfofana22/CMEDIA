@@ -1,0 +1,153 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.production.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\appsettings.production.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\controllers\\demandeurcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\controllers\\demandeurcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\appsettings.development.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\services\\emailservice\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\services\\emailservice\\iemailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\services\\emailservice\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\services\\emailservice\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|e:\\documents\\projets\\couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\models\\demandeur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{387A2576-4295-4CAE-BFD0-5C2825DEC4D8}|frontcore\\frontcore.csproj|solutionrelative:frontcore\\models\\demandeur.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Program.cs",
+              "RelativeDocumentMoniker": "frontcore\\Program.cs",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Program.cs",
+              "RelativeToolTip": "frontcore\\Program.cs",
+              "ViewState": "AgIAADkAAAAAAAAAAAAAAEwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-23T16:10:22.091Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "appsettings.Development.json",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.Development.json",
+              "RelativeDocumentMoniker": "frontcore\\appsettings.Development.json",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.Development.json",
+              "RelativeToolTip": "frontcore\\appsettings.Development.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-04-15T10:04:26.715Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "frontcore\\Properties\\launchSettings.json",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Properties\\launchSettings.json",
+              "RelativeToolTip": "frontcore\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2024-09-23T16:13:23.194Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Services\\EmailService\\EmailService.cs",
+              "RelativeDocumentMoniker": "frontcore\\Services\\EmailService\\EmailService.cs",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Services\\EmailService\\EmailService.cs",
+              "RelativeToolTip": "frontcore\\Services\\EmailService\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-15T08:43:22.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "IEmailService.cs",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Services\\EmailService\\IEmailService.cs",
+              "RelativeDocumentMoniker": "frontcore\\Services\\EmailService\\IEmailService.cs",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Services\\EmailService\\IEmailService.cs",
+              "RelativeToolTip": "frontcore\\Services\\EmailService\\IEmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-15T08:44:51.631Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "DemandeurController.cs",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Controllers\\DemandeurController.cs",
+              "RelativeDocumentMoniker": "frontcore\\Controllers\\DemandeurController.cs",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Controllers\\DemandeurController.cs",
+              "RelativeToolTip": "frontcore\\Controllers\\DemandeurController.cs",
+              "ViewState": "AgIAAE4BAAAAAAAAAAAuwF4BAAA2AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-23T16:16:24.137Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.Production.json",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.Production.json",
+              "RelativeDocumentMoniker": "frontcore\\appsettings.Production.json",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\appsettings.Production.json",
+              "RelativeToolTip": "frontcore\\appsettings.Production.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-04-15T10:05:06.678Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Demandeur.cs",
+              "DocumentMoniker": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Models\\Demandeur.cs",
+              "RelativeDocumentMoniker": "frontcore\\Models\\Demandeur.cs",
+              "ToolTip": "E:\\DOCUMENTS\\PROJETS\\Couverture mediatique\\cmedia_v3\\frontcore\\frontcore\\Models\\Demandeur.cs",
+              "RelativeToolTip": "frontcore\\Models\\Demandeur.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAmwDsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-04-15T08:42:14.455Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

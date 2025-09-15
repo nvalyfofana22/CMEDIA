@@ -1,0 +1,51 @@
+# spring.datasource.url: jdbc:h2:file:./camunda-h2-database
+# spring.datasource.url: jdbc:sqlserver://SRV-APP05\DB_COUV_MEDIA;databaseName=DB_TEST;Persist Security Info=True
+# spring.datasource.url: jdbc:sqlserver://172.16.2.127;databaseName=DB_CAMUNDA_WORKFLOW;integratedSecurity=false;encrypt=false;trustServerCertificate=true
+# spring.datasource.url: jdbc:sqlserver://172.16.3.152;databaseName=DB_CAMUNDA_WORKFLOW
+# spring.datasource.username: sa
+# spring.datasource.password: P@ssw0rd
+
+
+# THOMEY CONFIG
+# ___________________
+
+# spring:
+
+#   datasource:
+#     url: jdbc:sqlserver://localhost;databaseName=DB_CAMUNDA;Persist Security Info=True
+#     username: sa
+#     password: admin
+#     driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+#   jpa:
+#     generate-ddl: true
+#     hibernate.ddl-auto: update
+
+# camunda:
+
+#   bpm:
+#     admin-user:
+#       id: admin
+#       password: admin
+
+# NVALI CONFIG
+# ___________________
+
+spring:
+
+  datasource:
+    url: jdbc:sqlserver://11.100.10.240\BD_PROD;databaseName=DB_CAMUNDA_C_MEDIA;Persist Security Info=True
+    username: sa
+    password: D@t@B@se@5QL
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+
+  jpa:
+    generate-ddl: true
+    hibernate.ddl-auto: update
+
+camunda:
+
+  bpm:
+    admin-user:
+      id: admin
+      password: admin

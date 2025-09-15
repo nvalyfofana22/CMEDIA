@@ -1,0 +1,119 @@
+<h2 mat-dialog-title *ngIf="data.mode === 1">
+    Details de la demande
+    <span class="text-danger">
+        {{ item.identifiant }}
+    </span>
+    ({{ item.createdAt | date:'dd/MM/yy' }})
+</h2>
+<h2 mat-dialog-title *ngIf="data.mode === 2">
+    Modifier la demande
+    <span class="text-danger">
+        {{ item.identifiant }}
+    </span>
+    ({{ item.createdAt | date:'dd/MM/yy' }})
+</h2>
+<!--
+    <div class="row">
+        <div class="col-sm-12 cd-horizontal-timeline loaded">
+            <div class="timeline">
+                <div class="events-wrapper">
+                    <div class="events">
+                        <ol>
+                            <li *ngFor="let state of states; let i = index">
+                                <a style="left: {{ state.left }}"
+                                    [ngClass]="{'selected' : i === currentState, 'older-event': i < currentState}">
+                                    <span *ngIf="item.task === 'CLOTURE' && item.clotureAt === null">
+                                        A
+                                    </span>
+                                    {{ state.name }}
+                                </a>
+                            </li>
+                        </ol>
+                        <span class="filling-line" aria-hidden="true" style="transform: scaleX({{ currentScaleX }})"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+-->
+
+<div class="row" *ngIf="commentsItem.length > 0">
+    <div class="col-sm-12">
+        <div class="alert alert-danger" role="alert">
+            <span *ngFor="let item of commentsItem">
+                {{ item.description }}
+            </span>
+        </div>
+    </div>
+</div>
+
+<form [formGroup]="itemForm" (ngSubmit)="onUpdate()">
+    <mat-dialog-content class="iq-contact2">
+        <div class="row">
+            <div class="col-sm-3">
+                <div class="section-field iq-mt-10">
+                    <label for="start_at"> Début de l'évènement </label>
+                    <input class="require is-invalid" id="startAt" type="datetime-local" value="" name="startAt"
+                        formControlName="startAt" [readonly]="isReadOnly">
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="section-field iq-mt-10">
+                    <label for="end_at"> Fin de l'évènement </label>
+                    <input class="require" id="endAt" type="datetime-local" value="" name="endAt" formControlName="endAt"
+                        [readonly]="isReadOnly"
+                        [min]="itemForm.controls['startAt'].value === null ? periodeMin : itemForm.controls['startAt'].value">
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="section-field iq-mt-10">
+                    <label for="place"> Lieu </label>
+                    <input class="require" id="place" type="text" value="" name="place" formControlName="place"
+                        [readonly]="isReadOnly">
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="section-field iq-mt-10">
+                    <label for="organisationId"> Organisation </label>
+                    <select class="require" name="organisationId" id="organisationId" formControlName="organisationId">
+                        <option></option>
+                        <option *ngFor="let item of organisations" [ngValue]="item.id">
+                            {{ item.name }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="section-field iq-mt-10">
+                    <label for="organisationId"> Document </label>
+                    <div class="col-sm-3">
+                        <a class="btn btn-sm btn-success text-white" *ngIf="isDisabled && fileItem !== null"
+                            href="{{ fileItem.path }}" target="_blank">
+                            Telecharger
+                        </a>
+                    </div>
+                    <div class="col-sm-12" *ngIf="!isDisabled">
+                        <input class="require" id="fileSource" type="file" value="" name="fileSource"
+                            formControlName="fileSource" (change)="selectFile($event)"
+                            accept="application/pdf,application/msword">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-9">
+                <div class="section-field iq-mt-10">
+                    <label for="description"> Détail de la demande </label>
+                    <textarea class="require" id="description" type="text" value="" rows="5"
+                        formControlName="description" name="description" [readonly]="isReadOnly"></textarea>
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions class="float-right">
+        <button mat-dialog-close class="btn btn-danger btn-sm me-5">
+            Fermer
+        </button>
+        <button type="submit" *ngIf="data.mode !== 1" class="btn btn-success btn-sm ml-3">
+            Enregistrer
+        </button>
+    </mat-dialog-actions>
+</form>

@@ -1,0 +1,90 @@
+<app-breadcrumb title="Nouvelle demande"></app-breadcrumb>
+
+<div class="main-content demand iq-contact2">
+    <section class="iq-our-touch overview-block-pb">
+        <div class="container">
+            <div class="iq-get-in iq-pall-40 white-bg">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <h4 class="heading-left iq-tw-6 iq-pb-20 iq-mb-20">
+                            Faire une nouvelle demande
+                        </h4>
+                    </div>
+                    <div class="col-sm-12">
+                        <form [formGroup]="formGroup" (ngSubmit)="onStore()" class="form-demand">
+                            <div class="row contact-form">
+                                <div class="col-lg-6 col-md-12 col-sm-12 iq-mtb-15">
+                                    <div class="section-field iq-mt-10">
+                                        <label for=""> Date de la demande </label>
+                                        <input class="require" id="send_date" type="datetime-local" value="" name="send_date"
+                                            formControlName="send_date" [readonly]="true">
+                                    </div>
+                                    <div class="section-field iq-mt-10">
+                                        <div class="row">
+                                            <div class="col-sm-6">
+                                                <label for="start_at"> Début de l'évènement </label>
+                                                <input class="require is-invalid" id="startAt" type="datetime-local" value=""
+                                                    name="startAt" formControlName="startAt"
+                                                    [min]="formGroup.controls['send_date'].value">
+                                            </div>
+                                            <div class="col-sm-6">
+                                                <label for="end_at"> Fin de l'évènement </label>
+                                                <input class="require" id="endAt" type="datetime-local" value="" name="endAt"
+                                                    formControlName="endAt"
+                                                    [min]="formGroup.controls['startAt'].value === null ? formGroup.controls['send_date'].value : formGroup.controls['startAt'].value">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="section-field iq-mt-10">
+                                        <label for="fileSource"> Document (Ex: lettre officielle) </label>
+                                        <input class="require" id="fileSource" type="file" value="" name="fileSource"
+                                            formControlName="fileSource" (change)="selectFile($event)"
+                                            accept="application/pdf,application/msword">
+                                    </div>
+                                    <div class=" section-field iq-mt-10">
+                                        <label for="place"> Lieu </label>
+                                        <input class="require" id="place" type="text" value="" name="place"
+                                            formControlName="place">
+                                    </div>
+                                </div>
+                                <div class="col-lg-6 col-md-12 col-sm-12 iq-mtb-15">
+                                    <div class="section-field iq-mt-10">
+                                        <label>
+                                            Organisation
+                                        </label>
+                                        <a (click)="onNewOrganisation()"
+                                            class="pull-right underline text-primary link-href">
+                                            <u> Nouvelle organisation </u>
+                                        </a>
+                                        <select class="require" name="organisationId" id="organisationId"
+                                            formControlName="organisationId">
+                                            <option></option>
+                                            <option *ngFor="let item of organisations" [ngValue]="item.id">
+                                                {{ item.name }}
+                                            </option>
+                                        </select>
+                                        <div class="section-field iq-mt-10">
+                                            <label for="description"> Saisir le détail de la demande </label>
+                                            <textarea class="require" id="description" type="text" value="" rows="10"
+                                                formControlName="description" name="description"></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12">
+                                    <button name="submit" type="submit"
+                                        class="button pull-right iq-mt-20 d-flex justify-content-center align-items-center"
+                                        [disabled]="disabled">
+                                        Envoyer
+                                        <mat-spinner diameter="20" class="custom-spinner ml-2"
+                                            [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                                        </mat-spinner>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>

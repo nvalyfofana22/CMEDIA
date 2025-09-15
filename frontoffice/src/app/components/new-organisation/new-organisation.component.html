@@ -1,0 +1,63 @@
+<h4 mat-dialog-title>
+    Nouvelle Organisation
+</h4>
+
+<div>
+    <div class="alert alert-danger" role="alert" *ngIf="alert === false">
+        Enregistrement Impossible, renseigner bien les champs
+        <ul *ngIf="errors.length > 0">
+            <li *ngFor="let error of errors">
+                - {{ error }}
+            </li>
+        </ul>
+    </div>
+</div>
+
+<form [formGroup]="formGroup" (ngSubmit)="onStore()">
+    <mat-dialog-content class="iq-contact2">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="section-field iq-mt-10">
+                    <label for="name"> Raison Sociale </label>
+                    <input class="require" id="name" type="text" value="" name="name" formControlName="name">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="section-field iq-mt-10">
+                    <label for="activite"> Activité </label>
+                    <select class="require" name="activite" id="activite" formControlName="activite">
+                        <option *ngFor="let item of activites" [ngValue]="item">
+                            {{ item.name }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="section-field iq-mt-10">
+                    <label for="email"> Email </label>
+                    <input class="require" id="email" type="email" value="" name="email" formControlName="email">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="section-field iq-mt-10">
+                    <label for="address"> Adresse </label>
+                    <input class="require" id="address" type="text" value="" name="address" formControlName="address">
+                </div>
+            </div>
+            <div class="col-sm-12">
+                <div class="section-field iq-mt-10">
+                    <label for="phone"> N° Téléphone </label>
+                    <input class="require" id="phone" type="text" value="" name="phone" formControlName="phone">
+                </div>
+            </div>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions>
+        <button mat-dialog-close class="btn btn-danger btn-sm me-5" [disabled]="disabled">
+            Fermer
+        </button>
+        <button type="submit" class="btn btn-success btn-sm ml-3" [disabled]="disabled">
+            Enregistrer
+        </button>
+    </mat-dialog-actions>
+</form>

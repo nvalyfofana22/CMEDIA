@@ -1,0 +1,79 @@
+<section class="iq-feature7" *ngIf="currentUser === null">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-sm-12"></div>
+            <div class="col-lg-4 col-sm-12">
+                <form class="iq-form2" [formGroup]="formGroup" (ngSubmit)="onLogin()">
+                    <!--<h6>
+                        Bienvenue !
+                    </h6> -->
+                    <h3 class="iq-tw-7">
+                        Connectez-vous et faites votre demande de couverture médiatique
+                    </h3>
+                    <div [ngClass]="{ 'alert alert-danger text-center' : true, 'd-none' : error === false }"
+                        role="alert">
+                        les identifiants ne correspondent pas
+                    </div>
+                    <div class="form-group">
+                        <label for="username" class="text-uppercase">
+                            Nom d'utilisateur
+                        </label>
+                        <input type="text" class="form-control" id="username" placeholder="Nom d'utilisateur"
+                            formControlName="username" name="username">
+                        <i class="ion-ios-person"></i>
+                    </div>
+                    <div class="form-group">
+                        <label for="password" class="text-uppercase">
+                            Mot de passe
+                        </label>
+                        <input type="password" class="form-control" id="password" name="password"
+                            formControlName="password" placeholder="Mot de passe">
+                        <i class="ion-ios-unlocked"></i>
+                    </div>
+                    
+                        <div class="row">
+                            <div class="col-sm-6"></div>
+                            <div class="col-sm-6">
+                                <div class="text-right">
+                                    <a [routerLink]="['/forgot-password']" class="iq-font-black iq-tw-6 link">
+                                        Mot de passe oublié
+                                      </a>
+                                </div>
+                            </div>
+                        </div>
+                    
+                    <button type="submit"
+                        class="button text-center iq-mt-30 d-flex justify-content-center align-items-center"
+                        [disabled]="disabled">
+                        Connexion
+                        <mat-spinner diameter="20" class="custom-spinner ml-2"
+                            [ngClass]="{ 'custom-spinner ml-2' : true, 'd-none' : disabled === false }">
+                        </mat-spinner>
+                    </button>
+                    <hr class="iq-mtb-30" />
+                    <div class="row">
+                        <div class="col-sm-4"></div>
+                        <div class="col-sm-8">
+                            <div class="text-right iq-mtb-10">
+                                <div class="iq-font-black iq-tw-6">
+                                    <font style="vertical-align: inherit;">
+                                        <font style="vertical-align: inherit;">
+                                            Vous n'avez pas de compte &nbsp; ?
+                                        </font>
+                                    </font>
+                                </div>
+                                <a routerLink="/register" class="iq-font-green iq-tw-6 link">
+                                    <font style="vertical-align: inherit;">
+                                        <font style="vertical-align: inherit;">
+                                            S'inscrire maintenant
+                                        </font>
+                                    </font>
+                                </a>     
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
